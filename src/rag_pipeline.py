@@ -12,10 +12,9 @@ from langchain_core.output_parsers import (
 )
 
 from src.llm import get_llm
+from src.evaluation_config import RETRIEVAL
 from src.latency import Timer
 from src.retrievers import RetrieverFactory
-
-SIMILARITY_THRESHOLD = 1.5
 
 
 def ask_question(
@@ -35,7 +34,7 @@ def ask_question(
 
     retrieved_docs = retriever.retrieve(
         question=question,
-        k=3
+        k=RETRIEVAL["top_k"]
     )
 
     retrieval_latency = retrieval_timer.stop()
@@ -62,7 +61,7 @@ def ask_question(
 
     for doc, score in retrieved_docs:
         
-        if score > SIMILARITY_THRESHOLD:
+        if score > RETRIEVAL["similarity_threshold"]:
             continue
 
         source = Path(

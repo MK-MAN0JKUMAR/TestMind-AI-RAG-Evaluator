@@ -2,14 +2,17 @@ from pathlib import Path
 import json
 from src.logger import logger
 
+from src.evaluation_config import (
+    EMBEDDING,
+    CHUNKING,
+)
+
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from langchain_community.vectorstores import FAISS
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
 INDEX_PATH = "faiss_index"
 
@@ -19,15 +22,15 @@ METADATA_FILE = "faiss_index/indexed_files.json"
 def get_embeddings():
 
     return HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
+        model_name=EMBEDDING["model"]
     )
 
 
 def create_chunks(documents):
 
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=100,
+        chunk_size=CHUNKING["chunk_size"],
+        chunk_overlap=CHUNKING["chunk_overlap"],    
         separators=[
             "\n\n",
             "\n",
