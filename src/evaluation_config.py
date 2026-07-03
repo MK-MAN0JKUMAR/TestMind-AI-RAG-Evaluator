@@ -1,28 +1,102 @@
 """
 Centralized AI configuration.
 
-This file is the single source of truth for all AI providers,
-models, temperatures and future AI components.
+This file is the single source of truth for AI providers,
+models, retrieval settings, chunking and future AI components.
 """
 
 # ==========================================================
-# Answer Generation
+# Model Registry
 # ==========================================================
 
-ANSWER = {
-    "provider": "ollama",
-    "model": "llama3.1:8b",
-    "temperature": 0.3,
+OLLAMA_MODELS = {
+    "llama31_8b": "llama3.1:8b",
+    "qwen25_3b": "qwen2.5:3b",
+}
+
+GROQ_MODELS = {
+    "llama33_70b": "llama-3.3-70b-versatile",
+    "gpt_oss_120b": "openai/gpt-oss-120b",
 }
 
 # ==========================================================
-# Evaluation (Judge LLM)
+# Active Providers
 # ==========================================================
 
-EVALUATION = {
-    "provider": "ollama",
-    "model": "qwen2.5:3b",
-    "temperature": 0.0,
+# Supported:
+# "ollama"
+# "groq"
+
+ANSWER_PROVIDER = "groq"
+
+EVALUATION_PROVIDER = "ollama"
+
+# ==========================================================
+# Provider Configurations
+# ==========================================================
+
+PROVIDERS = {
+
+    # ======================================================
+    # Ollama
+    # ======================================================
+
+    "ollama": {
+
+        "answer": {
+
+            "model": OLLAMA_MODELS["llama31_8b"],
+
+            "temperature": 0.3,
+
+        },
+
+        "evaluation": {
+
+            "model": OLLAMA_MODELS["qwen25_3b"],
+
+            "temperature": 0.0,
+
+        },
+
+    },
+
+    # ======================================================
+    # Groq
+    # ======================================================
+
+    "groq": {
+
+        "api_key_env": "GROQ_API_KEY",
+
+        "answer": {
+
+            "model": GROQ_MODELS["llama33_70b"],
+
+            "temperature": 0.3,
+
+        },
+
+        "evaluation": {
+
+            "model": GROQ_MODELS["llama33_70b"],
+
+            "temperature": 0.0,
+
+        },
+
+    },
+
+    # ======================================================
+    # Future Providers
+    # ======================================================
+
+    # "openai": {},
+    # "gemini": {},
+    # "anthropic": {},
+    # "azure_openai": {},
+    # "lmstudio": {},
+    # "vllm": {},
 }
 
 # ==========================================================
@@ -30,8 +104,11 @@ EVALUATION = {
 # ==========================================================
 
 EMBEDDING = {
+
     "provider": "huggingface",
+
     "model": "sentence-transformers/all-MiniLM-L6-v2",
+
 }
 
 # ==========================================================
@@ -39,10 +116,15 @@ EMBEDDING = {
 # ==========================================================
 
 RETRIEVAL = {
+
     "vector_db": "faiss",
+
     "strategy": "similarity",
+
     "top_k": 3,
+
     "similarity_threshold": 1.5,
+
 }
 
 # ==========================================================
@@ -50,8 +132,11 @@ RETRIEVAL = {
 # ==========================================================
 
 CHUNKING = {
-    "chunk_size": 300,
-    "chunk_overlap": 50,
+
+    "chunk_size": 500,
+
+    "chunk_overlap": 100,
+
 }
 
 # ==========================================================
@@ -59,21 +144,31 @@ CHUNKING = {
 # ==========================================================
 
 RERANKER = {
+
     "enabled": False,
+
     "provider": None,
+
     "model": None,
+
 }
 
 OCR = {
+
     "enabled": False,
+
     "provider": None,
+
     "model": None,
+
 }
 
 VISION = {
+
     "enabled": False,
+
     "provider": None,
+
     "model": None,
+
 }
-
-

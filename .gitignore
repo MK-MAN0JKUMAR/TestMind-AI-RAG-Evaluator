@@ -31,6 +31,8 @@ htmlcov/
 # Generated Reports
 reports/*.html
 reports/*.csv
+logs/*
+note.txt
 
 # Evaluation Results
 results/*.json
