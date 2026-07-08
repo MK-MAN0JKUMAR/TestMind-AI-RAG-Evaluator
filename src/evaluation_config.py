@@ -42,23 +42,15 @@ PROVIDERS = {
     # ======================================================
 
     "ollama": {
-
         "answer": {
-
             "model": OLLAMA_MODELS["llama31_8b"],
-
             "temperature": 0.3,
-
         },
 
         "evaluation": {
-
             "model": OLLAMA_MODELS["qwen25_3b"],
-
             "temperature": 0.0,
-
         },
-
     },
 
     # ======================================================
@@ -66,25 +58,16 @@ PROVIDERS = {
     # ======================================================
 
     "groq": {
-
         "api_key_env": "GROQ_API_KEY",
-
         "answer": {
-
             "model": GROQ_MODELS["llama33_70b"],
-
             "temperature": 0.3,
-
         },
 
         "evaluation": {
-
             "model": GROQ_MODELS["llama33_70b"],
-
             "temperature": 0.0,
-
         },
-
     },
 
     # ======================================================
@@ -104,11 +87,8 @@ PROVIDERS = {
 # ==========================================================
 
 EMBEDDING = {
-
     "provider": "huggingface",
-
     "model": "sentence-transformers/all-MiniLM-L6-v2",
-
 }
 
 # ==========================================================
@@ -116,15 +96,10 @@ EMBEDDING = {
 # ==========================================================
 
 RETRIEVAL = {
-
     "vector_db": "faiss",
-
     "strategy": "similarity",
-
     "top_k": 3,
-
     "similarity_threshold": 1.5,
-
 }
 
 # ==========================================================
@@ -132,11 +107,8 @@ RETRIEVAL = {
 # ==========================================================
 
 CHUNKING = {
-
     "chunk_size": 500,
-
     "chunk_overlap": 100,
-
 }
 
 # ==========================================================
@@ -144,31 +116,20 @@ CHUNKING = {
 # ==========================================================
 
 RERANKER = {
-
-    "enabled": False,
-
-    "provider": None,
-
-    "model": None,
-
+    "enabled": True,
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "candidate_k": 10,
+    "final_k": 3,
 }
 
 OCR = {
-
     "enabled": False,
-
     "provider": None,
-
     "model": None,
-
 }
 
 VISION = {
-
     "enabled": False,
-
     "provider": None,
-
     "model": None,
-
 }
