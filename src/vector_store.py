@@ -11,7 +11,13 @@ from langchain_huggingface import HuggingFaceEmbeddings
 
 from langchain_community.vectorstores import FAISS
 
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_text_splitters import (
+    RecursiveCharacterTextSplitter,
+)
+
+from langchain_experimental.text_splitter import (
+    SemanticChunker,
+)
 
 
 INDEX_PATH = "faiss_index"
@@ -28,21 +34,34 @@ def get_embeddings():
 
 def create_chunks(documents):
 
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNKING["chunk_size"],
-        chunk_overlap=CHUNKING["chunk_overlap"],    
-        separators=[
-            "\n\n",
-            "\n",
-            ". ",
-            " ",
-            ""
-        ]
-    )
+    embeddings = get_embeddings()
+
+    if CHUNKING["strategy"] == "semantic":
+
+        splitter = SemanticChunker(
+            embeddings=embeddings,
+            breakpoint_threshold_type=CHUNKING["breakpoint_threshold_type"],
+            breakpoint_threshold_amount=CHUNKING["breakpoint_threshold_amount"],
+        )
+
+    else:
+
+        splitter = RecursiveCharacterTextSplitter(
+            chunk_size=CHUNKING["chunk_size"],
+            chunk_overlap=CHUNKING["chunk_overlap"],
+            separators=[
+                "\n\n",
+                "\n",
+                ". ",
+                " ",
+                ""
+            ]
+        )
 
     chunks = splitter.split_documents(
         documents
     )
+    
     
     total_chunks = len(chunks)
 

@@ -1,6 +1,5 @@
 from pathlib import Path
 from src.logger import logger
-import re
 
 
 from langchain_core.prompts import (
@@ -12,9 +11,15 @@ from langchain_core.output_parsers import (
 )
 
 from src.llm import get_llm
-from src.evaluation_config import RETRIEVAL
+
+from src.evaluation_config import (
+    RETRIEVAL,
+    RERANKER,
+)
+
 from src.latency import Timer
 from src.retrievers import RetrieverFactory
+from src.rerankers import RerankerFactory
 
 
 def ask_question(
@@ -31,11 +36,28 @@ def ask_question(
     retriever = RetrieverFactory.get_retriever(
         vector_store
     )
-
+    
+        
     retrieved_docs = retriever.retrieve(
         question=question,
-        k=RETRIEVAL["top_k"]
+        k=(
+            RERANKER["candidate_k"]
+            if RERANKER["enabled"]
+            else RETRIEVAL["top_k"]
+        )
     )
+    
+    if RERANKER["enabled"]:
+
+        reranker = RerankerFactory.get_reranker()
+
+        retrieved_docs = reranker.rerank(
+            question=question,
+            documents=retrieved_docs,
+            top_k=RERANKER["final_k"],
+        )
+
+
 
     retrieval_latency = retrieval_timer.stop()
 
@@ -60,7 +82,7 @@ def ask_question(
     retrieved_results = []
 
     for doc, score in retrieved_docs:
-        
+
         if score > RETRIEVAL["similarity_threshold"]:
             continue
 
@@ -75,7 +97,7 @@ def ask_question(
             "chunk_id",
             "Unknown"
         )
-        
+
         file_name = doc.metadata.get(
             "file_name",
             source
@@ -102,7 +124,6 @@ def ask_question(
         )
 
         contexts.append(
-
             f"""
 Source: {source}
 Chunk ID: {chunk_id}
@@ -111,10 +132,8 @@ Chunk ID: {chunk_id}
 """
         )
 
-        sources.add(
-            source
-        )
-        
+        sources.add(source)
+
         retrieved_results.append(
             {
                 "source": source,
@@ -128,7 +147,7 @@ Chunk ID: {chunk_id}
                     float(score),
                     4
                 ),
-                "content": doc.page_content
+                "content": doc.page_content,
             }
         )
 
@@ -149,6 +168,7 @@ Chunk ID: {chunk_id}
     context = "\n\n".join(
         contexts
     )
+
 
     template = """
     You are an AI assistant for Retrieval-Augmented Generation (RAG).
