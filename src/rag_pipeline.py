@@ -1,6 +1,5 @@
 from pathlib import Path
 from src.logger import logger
-import re
 
 
 from langchain_core.prompts import (

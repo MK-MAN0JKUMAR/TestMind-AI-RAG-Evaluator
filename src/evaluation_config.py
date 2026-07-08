@@ -107,8 +107,17 @@ RETRIEVAL = {
 # ==========================================================
 
 CHUNKING = {
+
+    # recursive | semantic
+    "strategy": "semantic",
+
+    # RecursiveCharacterTextSplitter
     "chunk_size": 500,
     "chunk_overlap": 100,
+
+    # SemanticChunker
+    "breakpoint_threshold_type": "percentile",
+    "breakpoint_threshold_amount": 95,
 }
 
 # ==========================================================
