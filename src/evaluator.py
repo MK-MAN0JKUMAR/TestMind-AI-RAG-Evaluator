@@ -69,7 +69,9 @@ def run_ragas():
 
 def evaluate_question(
         question: str,
-        vector_store
+        vector_store,
+        metadata_filter: dict | None = None,
+
 ):
     logger.info("Evaluation started.")
     total_timer = Timer()
@@ -81,7 +83,8 @@ def evaluate_question(
 
     result = ask_question(
         question,
-        vector_store
+        vector_store,
+        metadata_filter=metadata_filter,
     )
     
     # ----------------------------

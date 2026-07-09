@@ -7,7 +7,8 @@ class BaseRetriever(ABC):
     def retrieve(
         self,
         question: str,
-        k: int = 3
+        k: int = 3,
+        metadata_filter: dict | None = None,
     ):
         """
         Retrieve relevant documents.

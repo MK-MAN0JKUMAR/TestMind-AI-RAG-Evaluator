@@ -24,7 +24,8 @@ from src.rerankers import RerankerFactory
 
 def ask_question(
         question: str,
-        vector_store
+        vector_store,
+        metadata_filter: dict | None = None,
 ):
     logger.info(
         f"Question received: {question}"
@@ -37,15 +38,15 @@ def ask_question(
         vector_store
     )
     
-        
     retrieved_docs = retriever.retrieve(
         question=question,
         k=(
             RERANKER["candidate_k"]
             if RERANKER["enabled"]
             else RETRIEVAL["top_k"]
-        )
-    )
+        ),
+        metadata_filter=metadata_filter,
+    )    
     
     if RERANKER["enabled"]:
 

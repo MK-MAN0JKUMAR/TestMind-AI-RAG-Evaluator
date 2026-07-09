@@ -290,6 +290,35 @@ with st.sidebar:
                 f"Loaded {st.session_state.loaded_count} uploaded file(s)"
             ) 
 
+    st.subheader(
+        "Metadata Filter",
+        help="Retrieve answers only from the selected document type."
+    )
+
+    file_type_filter = st.selectbox(
+        "File Type",
+        [
+            "All",
+            "PDF",
+            "TXT",
+        ],
+        index=0,
+    )
+    
+    st.markdown("""
+    <style>
+    div[data-baseweb="select"] {
+        cursor: pointer !important;
+    }
+
+    div[data-baseweb="select"] * {
+        cursor: pointer !important;
+    }
+
+    </style>
+    """, 
+    unsafe_allow_html=True)        
+
     st.markdown(
         """
         <hr style="
@@ -390,10 +419,18 @@ def run_example_question(question: str):
     )
 
     with st.spinner(f"🔎 Searching: {question}"):
+        
+        metadata_filter = None
+
+        if file_type_filter != "All":
+            metadata_filter = {
+                "file_type": file_type_filter
+            }
 
         result = ask_question(
             question,
-            active_vector_store
+            active_vector_store,
+            metadata_filter=metadata_filter,
         )
 
         st.session_state.chat_history.insert(
@@ -441,10 +478,18 @@ if submitted and question.strip():
             if st.session_state.use_uploaded_documents and st.session_state.runtime_vector_store
             else vector_store
         )
+        
+        metadata_filter = None
 
+        if file_type_filter != "All":
+            metadata_filter = {
+                "file_type": file_type_filter
+            }
+            
         result = ask_question(
             question,
-            active_vector_store
+            active_vector_store,
+            metadata_filter=metadata_filter,            
         )
 
         st.session_state.chat_history.insert(
