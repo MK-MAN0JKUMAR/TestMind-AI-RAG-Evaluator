@@ -1,4 +1,5 @@
 from src.retrievers.base import BaseRetriever
+from typing import Any
 
 
 class FAISSRetriever(BaseRetriever):
@@ -12,12 +13,18 @@ class FAISSRetriever(BaseRetriever):
     def retrieve(
         self,
         question: str,
-        k: int = 3
+        k: int = 3,
+        metadata_filter: dict | None = None,
     ):
-        return (
-            self.vector_store
-            .similarity_search_with_score(
-                question,
-                k=k
-            )
+
+        search_kwargs: dict[str, Any] = {
+            "k": k
+        }
+
+        if metadata_filter:
+            search_kwargs["filter"] = metadata_filter
+
+        return self.vector_store.similarity_search_with_score(
+            question,
+            **search_kwargs
         )
