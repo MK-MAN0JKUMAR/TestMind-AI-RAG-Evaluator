@@ -370,7 +370,7 @@ style="background:{status_color};">
 
 <th>Chunk ID</th>
 
-<th>Similarity Score</th>
+<th>Retrieval Score(RRF)</th>
 
 </tr>
 

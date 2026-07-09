@@ -106,7 +106,7 @@ else:
         Page         : {doc['page']}
         Chunk        : {doc['chunk_index']}/{doc['total_chunks']}
         Chunk ID     : {doc['chunk_id']}
-        Similarity   : {doc['score']}
+        Retrieval Score(RRF) : {doc['score']}
         """
             )    
 

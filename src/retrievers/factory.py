@@ -1,19 +1,27 @@
 from src.retrievers.faiss_retriever import FAISSRetriever
+from src.retrievers.hybrid_retriever import HybridRetriever
 
 
 class RetrieverFactory:
 
     @staticmethod
     def get_retriever(
-        vector_store,
-        strategy: str = "faiss"
+        resources,
+        strategy: str = "faiss",
     ):
 
         strategy = strategy.lower()
 
         if strategy == "faiss":
+
             return FAISSRetriever(
-                vector_store
+                resources
+            )
+
+        if strategy == "hybrid":
+
+            return HybridRetriever(
+                resources
             )
 
         raise ValueError(

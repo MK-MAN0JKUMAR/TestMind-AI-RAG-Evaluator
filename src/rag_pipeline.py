@@ -35,7 +35,8 @@ def ask_question(
     retrieval_timer.start()
 
     retriever = RetrieverFactory.get_retriever(
-        vector_store
+        resources=vector_store,
+        strategy=RETRIEVAL["strategy"],
     )
     
     retrieved_docs = retriever.retrieve(
