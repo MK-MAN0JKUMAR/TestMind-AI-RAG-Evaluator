@@ -140,7 +140,10 @@ def create_vector_store(documents):
         INDEX_PATH
     )
 
-    return vector_store
+    return {
+        "faiss": vector_store,
+        "documents": chunks,
+    }
 
 def create_temp_vector_store(documents):
     """
@@ -154,11 +157,15 @@ def create_temp_vector_store(documents):
 
     embeddings = get_embeddings()
 
-    return FAISS.from_documents(
+    vector_store = FAISS.from_documents(
         chunks,
         embeddings
     )
 
+    return {
+        "faiss": vector_store,
+        "documents": chunks,
+    }
 
 def update_vector_store(documents):
 
@@ -200,7 +207,10 @@ def update_vector_store(documents):
             "\nNo new files found."
         )
 
-        return load_vector_store()
+        return {
+            "faiss": load_vector_store(),
+            "documents": chunks,
+        }    
 
     embeddings = get_embeddings()
 
@@ -243,4 +253,7 @@ def update_vector_store(documents):
             indent=4
         )
 
-    return vector_store
+    return {
+        "faiss": vector_store,
+        "documents": chunks,
+    }

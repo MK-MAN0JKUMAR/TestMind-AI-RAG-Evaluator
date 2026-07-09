@@ -97,9 +97,14 @@ EMBEDDING = {
 
 RETRIEVAL = {
     "vector_db": "faiss",
-    "strategy": "similarity",
+    "strategy": "hybrid",
     "top_k": 3,
     "similarity_threshold": 1.5,
+}
+
+HYBRID_RETRIEVAL = {
+    "fusion": "rrf",
+    "rrf_k": 60,
 }
 
 # ==========================================================

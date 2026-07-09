@@ -1,14 +1,13 @@
-from src.retrievers.base import BaseRetriever
 from typing import Any
+
+from src.retrievers.base import BaseRetriever
 
 
 class FAISSRetriever(BaseRetriever):
 
-    def __init__(
-        self,
-        vector_store
-    ):
-        self.vector_store = vector_store
+    def __init__(self, resources):
+
+        self.vector_store = resources["faiss"]
 
     def retrieve(
         self,
@@ -22,6 +21,7 @@ class FAISSRetriever(BaseRetriever):
         }
 
         if metadata_filter:
+
             search_kwargs["filter"] = metadata_filter
 
         return self.vector_store.similarity_search_with_score(
