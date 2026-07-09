@@ -84,7 +84,7 @@ def create_chunks(documents):
         )
 
         page = page_index + 1
-
+        
         chunk.metadata.update(
             {
                 "source": str(source_path),
@@ -92,11 +92,17 @@ def create_chunks(documents):
                 "file_type": file_type,
                 "page_index": page_index,
                 "page": page,
+
+                # Parent document information
+                "parent_id": f"{file_name}_page_{page}",
+                "parent_page": page,
+
+                # Chunk information
                 "chunk_id": f"{file_name}_{index}",
                 "chunk_index": index + 1,
-                "total_chunks": total_chunks
+                "total_chunks": total_chunks,
             }
-        )
+        )        
         
     return chunks
 

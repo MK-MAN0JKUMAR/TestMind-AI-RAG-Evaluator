@@ -33,12 +33,12 @@ def ask_question(
 
     retrieval_timer = Timer()
     retrieval_timer.start()
-
-    retriever = RetrieverFactory.get_retriever(
+    
+    retriever, parent_retriever = RetrieverFactory.get_retriever(
         resources=vector_store,
         strategy=RETRIEVAL["strategy"],
     )
-    
+
     retrieved_docs = retriever.retrieve(
         question=question,
         k=(
@@ -47,7 +47,7 @@ def ask_question(
             else RETRIEVAL["top_k"]
         ),
         metadata_filter=metadata_filter,
-    )    
+    )      
     
     if RERANKER["enabled"]:
 
@@ -59,7 +59,9 @@ def ask_question(
             top_k=RERANKER["final_k"],
         )
 
-
+    retrieved_docs = parent_retriever.expand(
+        retrieved_docs
+    )
 
     retrieval_latency = retrieval_timer.stop()
 

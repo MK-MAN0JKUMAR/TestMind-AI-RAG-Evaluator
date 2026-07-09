@@ -33,9 +33,6 @@ class HybridRetriever(BaseRetriever):
             metadata_filter=metadata_filter,
         )
 
-        print(f"FAISS Results : {len(faiss_results)}")
-        print(f"BM25 Results  : {len(bm25_results)}")
-
         rrf_k = HYBRID_RETRIEVAL["rrf_k"]
 
         merged = {}
@@ -98,7 +95,5 @@ class HybridRetriever(BaseRetriever):
             for item in ranked[:k]
 
         ]
-
-        print(f"Hybrid Results: {len(final_results)}")
 
         return final_results
