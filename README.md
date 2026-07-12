@@ -23,15 +23,34 @@ Designed as a portfolio project for SDET, QA Automation, and AI-Augmented Testin
 
 ## Fast RAG Chat - Screenshot for Reference:
 ### Fast RAG Chat - Dashboard
-<img width="800" height="400" alt="Fast RAG Chat - Dashboard" src="https://github.com/user-attachments/assets/34551536-8b0e-4fa3-bdce-e3b707e69e31" />
+<img width="999" height="550" alt="image" src="https://github.com/user-attachments/assets/9bfcb26d-0e50-4a89-bde5-4e4f8384c917" />
+
+---
+
 
 ### Fast RAG Chat - Retrieved Chunks
-<img width="800" height="400" alt="Fast RAG Chat - Retrieved Chunks" src="https://github.com/user-attachments/assets/5d2492ed-ebcc-4705-ba11-3e174060369c" />
+<img width="999" height="550" alt="image" src="https://github.com/user-attachments/assets/a7aeceb4-bf65-4d5b-82d4-4ceb26587100" />
+
+---
 
 ### Addition Features
 After code change: Rerun, Auto-Rerun, Clean Cache, Backgroud Color change
 
-<img width="300" height="400" alt="image" src="https://github.com/user-attachments/assets/1517684a-c095-4085-9727-95fe966630bd" />
+<img width="350" height="400" alt="image" src="https://github.com/user-attachments/assets/1517684a-c095-4085-9727-95fe966630bd" />
+
+---
+
+### Mobile View
+
+<img width="450" height="700" alt="image" src="https://github.com/user-attachments/assets/9f880cb0-e026-4eee-b11a-bd1a06af4bcd" />
+
+---
+
+<img width="450" height="700" alt="image" src="https://github.com/user-attachments/assets/510c06dd-00ad-4b03-8f6e-b84e408a2ad1" />
+
+---
+
+<img width="450" height="700" alt="image" src="https://github.com/user-attachments/assets/85e3dc7f-33e2-4431-98d3-559d2ff8f963" />
 
 
 ---
@@ -107,16 +126,59 @@ Generate downloadable reports including:
 
 ## Screenshot for Reference: 
 ### AI Evaluation Dashboard
-<img width="800" height="400" alt="AI Evaluation Dashboard" src="https://github.com/user-attachments/assets/d3a8ead8-872e-4b11-baf7-9ff38a60aa91" />
+
+- **Before Search**
+
+<img width="900" height="550" alt="Screenshot 2026-07-12 143711" src="https://github.com/user-attachments/assets/710eb0f3-d1c8-4df2-a9a1-20f9d986b8b7" />
+
+---
+
+### Runtime Upload and Use for Retrieval
+
+<img width="900" height="550" alt="Screenshot 2026-07-12 143737" src="https://github.com/user-attachments/assets/aa25e486-0cfb-4985-b497-98ae51831495" />
+
+---
+
+**Runtimme or Local for Retrieval Data**
+
+<img width="333" height="800" alt="Screenshot 2026-07-12 143756" src="https://github.com/user-attachments/assets/42ab5894-1298-46b9-ad12-ad3fdfcdf3d6" />
+<img width="333" height="800" alt="Screenshot 2026-07-12 143803" src="https://github.com/user-attachments/assets/3c04cd16-9c31-4477-99ce-dcaceccb68b6" />
+<img width="333" height="800" alt="Screenshot 2026-07-12 143819" src="https://github.com/user-attachments/assets/1f34a70e-b82e-4cf0-a73e-a168e4e99a82" />
+
+---
+
+ - **After Search**
+
+<img width="900" height="550" alt="Screenshot 2026-07-12 143335" src="https://github.com/user-attachments/assets/022976b2-e014-4581-b35e-6a4732ec5bbf" />
+
+---
+
+
 
 ### AI Evaluation Dashboard - Retrieved Chunks
-<img width="800" height="400" alt="AI RAG Evaluator - Retrieved Chunks" src="https://github.com/user-attachments/assets/c7a80400-bbe1-4d32-ac91-6c81ba7f1b49" />
+<img width="900" height="550" alt="Screenshot 2026-07-12 143425" src="https://github.com/user-attachments/assets/a7157503-e8bc-4900-815e-7df7d37c2a5d" />
+
+---
+
+ - **Retrieved Chunks in Detail**
+
+<img width="900" height="800" alt="Screenshot 2026-07-12 143503" src="https://github.com/user-attachments/assets/8794985e-7e19-483b-a014-c6900f8c75a9" />
+
+---
 
 ### AI Evaluation Dashboard - Metrics
-<img width="800" height="400" alt="AI RAG Evaluator - Metrics" src="https://github.com/user-attachments/assets/c05a007a-111c-4f9a-ac82-415682d42cb8" />
+<img width="900" height="800" alt="Screenshot 2026-07-12 143519" src="https://github.com/user-attachments/assets/b2dbb66f-d192-4640-a125-3e523b81cadf" />
+
+---
 
 ### AI Evaluation Dashboard - Reports
-<img width="800" height="400" alt="AI RAG Evaluator - Reports" src="https://github.com/user-attachments/assets/5ca939a7-f83c-474c-a61f-4317b2ba80e0" />
+<img width="900" height="800" alt="Screenshot 2026-07-12 143531" src="https://github.com/user-attachments/assets/67316426-8f72-461f-af5a-2a2a13b45a9f" />
+
+---
+
+ - **HTML REPORT**
+
+<img width="1020" height="1830" alt="screencapture-file-C-Users-Public-Downloads-report-1-html-2026-07-12-14_35_49" src="https://github.com/user-attachments/assets/d4b90f3c-edd1-4e7d-b3bd-be0fa3657530" />
 
 
 ---
